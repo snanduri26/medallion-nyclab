@@ -1,0 +1,18 @@
+# Secrets & environment
+.env
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Local data & Airflow runtime
+data/
+airflow_home/
+*.db
+*.log
+logs/
+
+# OS & editors
+.DS_Store
+.vscode/
+.idea/

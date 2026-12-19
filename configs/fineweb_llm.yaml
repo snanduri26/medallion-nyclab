@@ -1,0 +1,14 @@
+dataset:
+  name: HuggingFaceFW/fineweb
+  split: train
+  sample_rows: 2000
+filters:
+  min_chars: 250
+  max_chars: 12000
+  drop_exact_duplicates: true
+  forbidden_substrings:
+    - "cookie policy"
+    - "subscribe to our newsletter"
+output:
+  local_dir: data/llm_ready/fineweb_sample
+  format: jsonl

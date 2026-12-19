@@ -1,0 +1,16 @@
+project: medallion-nyclab
+aws:
+  region: us-east-1
+  s3_bucket: your-medallion-nyclab-bucket
+  landing_prefix: s3a://your-medallion-nyclab-bucket/landing/nyc_taxi
+  warehouse_prefix: s3a://your-medallion-nyclab-bucket/warehouse
+  checkpoints_prefix: s3a://your-medallion-nyclab-bucket/checkpoints
+iceberg:
+  catalog_name: lakehouse
+  bronze_table: lakehouse.bronze.nyc_taxi_trips
+  silver_table: lakehouse.silver.nyc_taxi_trips
+  quarantine_table: lakehouse.silver.nyc_taxi_quarantine
+  gold_table: lakehouse.gold.daily_taxi_kpis
+nyc_taxi:
+  year_month: "2025-01"
+  source_url: "https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2025-01.parquet"

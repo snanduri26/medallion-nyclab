@@ -1,0 +1,3 @@
+CREATE NAMESPACE IF NOT EXISTS lakehouse.bronze;
+CREATE NAMESPACE IF NOT EXISTS lakehouse.silver;
+CREATE NAMESPACE IF NOT EXISTS lakehouse.gold;
