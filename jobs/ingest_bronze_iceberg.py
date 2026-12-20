@@ -1,6 +1,4 @@
 import argparse
-from pyspark.sql import SparkSession
-from pyspark.sql import functions as F
 
 def main():
     parser = argparse.ArgumentParser()
@@ -9,22 +7,10 @@ def main():
     parser.add_argument("--run-date", required=True)
     args = parser.parse_args()
 
-    spark = (
-        SparkSession.builder
-        .appName("nyc-bronze-iceberg")
-        .config("spark.sql.extensions", "org.apache.iceberg.spark.extensions.IcebergSparkSessionExtensions")
-        .getOrCreate()
-    )
-
-    df = (
-        spark.read.parquet(args.input)
-        .withColumn("_ingested_at", F.current_timestamp())
-        .withColumn("_source_file", F.input_file_name())
-        .withColumn("_run_date", F.lit(args.run_date))
-    )
-    df.writeTo(f"{args.catalog}.bronze.nyc_taxi_trips").createOrReplace()
-    print("Bronze Iceberg table written successfully.")
-    spark.stop()
+    # TODO 1: Create a SparkSession with Iceberg extensions enabled.
+    # TODO 2: Read the Parquet file and add _ingested_at, _source_file, and _run_date columns.
+    # TODO 3: Write to {args.catalog}.bronze.nyc_taxi_trips as an Iceberg table.
+    raise NotImplementedError("Complete TODOs in jobs/ingest_bronze_iceberg.py")
 
 if __name__ == "__main__":
     main()

@@ -1,3 +1,1 @@
-CREATE NAMESPACE IF NOT EXISTS lakehouse.bronze;
-CREATE NAMESPACE IF NOT EXISTS lakehouse.silver;
-CREATE NAMESPACE IF NOT EXISTS lakehouse.gold;
+-- TODO: Create Iceberg namespaces bronze, silver, and gold in the lakehouse catalog.
