@@ -1,2 +1,5 @@
--- TODO: Write a MERGE INTO statement from staged_silver_trips into lakehouse.silver.nyc_taxi_trips.
--- Hint: Match on trip natural keys; decide what happens on MATCHED vs NOT MATCHED.
+MERGE INTO lakehouse.silver.nyc_taxi_trips AS target
+USING staged_silver_trips AS source
+ON target.trip_id = source.trip_id
+WHEN MATCHED THEN UPDATE SET *
+WHEN NOT MATCHED THEN INSERT *

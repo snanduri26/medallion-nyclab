@@ -1,16 +1,21 @@
 project: medallion-nyclab
+
 aws:
-  region: us-east-1
-  s3_bucket: your-medallion-nyclab-bucket
-  landing_prefix: s3a://your-medallion-nyclab-bucket/landing/nyc_taxi
-  warehouse_prefix: s3a://your-medallion-nyclab-bucket/warehouse
-  checkpoints_prefix: s3a://your-medallion-nyclab-bucket/checkpoints
+  region: us-east-2
+  # The Spark code reads the bucket from the BUCKET variable in ~/de-lab/env.sh.
+  # Keep this value the same as that variable.
+  s3_bucket: su-de-lab-nyc-taxi-26
+  warehouse_prefix: s3://su-de-lab-nyc-taxi-26/warehouse
+  landing_prefix: s3://su-de-lab-nyc-taxi-26/landing/nyc_taxi
+
 iceberg:
   catalog_name: lakehouse
   bronze_table: lakehouse.bronze.nyc_taxi_trips
   silver_table: lakehouse.silver.nyc_taxi_trips
   quarantine_table: lakehouse.silver.nyc_taxi_quarantine
   gold_table: lakehouse.gold.daily_taxi_kpis
+
 nyc_taxi:
+  # The month this run processes. Silver quarantines pickups outside this month.
   year_month: "2025-01"
   source_url: "https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2025-01.parquet"

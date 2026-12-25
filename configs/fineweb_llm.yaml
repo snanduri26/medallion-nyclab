@@ -1,14 +1,22 @@
+# Config-driven LLM text prep. Change behaviour here, not in code.
+
 dataset:
   name: HuggingFaceFW/fineweb
+  subset: sample-10BT        # small official sample; the default subset is the full multi-terabyte dataset
   split: train
-  sample_rows: 2000
-filters:
+  sample_rows: 2000          # how many documents to stream and inspect
+
+filters:                     # applied in this order; a doc is dropped by the FIRST filter it fails
   min_chars: 250
   max_chars: 12000
-  drop_exact_duplicates: true
-  forbidden_substrings:
+  min_language_score: 0.65   # FineWeb's own English-confidence score (0-1)
+  forbidden_substrings:      # case-insensitive boilerplate markers
     - "cookie policy"
     - "subscribe to our newsletter"
+  drop_exact_duplicates: true  # same text after lowercasing and collapsing whitespace
+
 output:
-  local_dir: data/llm_ready/fineweb_sample
+  local_dir: data/llm_ready/fineweb_sample   # written to <local_dir>/run_date=<date>/part-00000.jsonl
   format: jsonl
+  upload_to_s3: true                          # also copy to s3://$BUCKET/<s3_prefix>/run_date=<date>/
+  s3_prefix: llm_ready/fineweb_sample
